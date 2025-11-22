@@ -53,5 +53,55 @@
         ]
       }
     ]
+  },
+  {
+    "id": "aa32dc1e-4e45-45a0-9ff6-84a5fca63f4d",
+    "specimens": [
+      {
+        "id": "aa25ee5f-08b8-4791-8c4a-efba8b97e691",
+        "blocks": [
+          {
+            "id": "9244a039-1759-412d-a14e-4b8a83ef1f1e",
+            "slides": [
+              {
+                "id": "b117c749-ad04-47ef-a4d0-228fbdada618",
+                "staining": "ddddd"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "16be69b1-637b-4aeb-9517-5f72b7585c6d",
+        "blocks": [
+          {
+            "id": "550d125a-d7d5-4ec8-91b0-1a0af8a7a277",
+            "slides": [
+              {
+                "id": "2ef909c7-de90-4e3c-bcf7-4a27bd0183d9",
+                "staining": "dd"
+              },
+              {
+                "id": "34483f78-342b-4a66-b7cf-4e2c800847bb",
+                "staining": "ffff"
+              }
+            ]
+          },
+          {
+            "id": "1f05c16d-efad-4b62-90e9-4371dd230c99",
+            "slides": [
+              {
+                "id": "7958a255-6b57-4e68-8432-10e4865c9603",
+                "staining": "asdf"
+              },
+              {
+                "id": "b45c4570-e508-43e0-9b4b-7a60ad7af746",
+                "staining": "qwer"
+              }
+            ]
+          }
+        ]
+      }
+    ]
   }
 ]

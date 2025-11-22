@@ -11,6 +11,7 @@ interface TreeNode {
   name: string;
   attributes?: Record<string, string>;
   children?: TreeNode[];
+  __rd3t?: { depth: number };
 }
 
 function CaseVisualization({ case: caseData }: CaseVisualizationProps) {
@@ -50,18 +51,26 @@ function CaseVisualization({ case: caseData }: CaseVisualizationProps) {
   }, [caseData]);
 
   const renderCustomNode = ({ nodeDatum }: any): JSX.Element => {
-    // Determine node type based on name prefix
+    // Determine node type based on tree depth
+    const depth = nodeDatum.__rd3t?.depth || 0;
     let fillColor = '#3b82f6';
-    if (nodeDatum.name.startsWith('🏥')) fillColor = '#ef4444'; // Red for Case
-    else if (nodeDatum.name.startsWith('🧪')) fillColor = '#10b981'; // Green for Specimen
-    else if (nodeDatum.name.startsWith('📦')) fillColor = '#f59e0b'; // Orange for Block
-    else if (nodeDatum.name.startsWith('🔬')) fillColor = '#8b5cf6'; // Purple for Slide
+    
+    if (depth === 0) fillColor = '#ef4444'; // Red for Case (root)
+    else if (depth === 1) fillColor = '#10b981'; // Green for Specimen
+    else if (depth === 2) fillColor = '#f59e0b'; // Orange for Block
+    else if (depth === 3) fillColor = '#8b5cf6'; // Purple for Slide
 
     return (
       <g>
         <circle r={20} fill={fillColor} stroke={fillColor} strokeWidth="2" opacity="0.2" />
         <circle r={15} fill={fillColor} stroke="white" strokeWidth="2" />
-        <text fill="#1f2937" x="25" y="5" fontSize="14px" fontWeight="bold">
+        <text 
+          fill="#1f2937" 
+          x="25" 
+          y="5" 
+          fontSize="14px"
+          style={{ fontWeight: 400 }}
+        >
           {nodeDatum.name}
         </text>
         {nodeDatum.attributes && (
@@ -72,9 +81,10 @@ function CaseVisualization({ case: caseData }: CaseVisualizationProps) {
                 fill="#6b7280"
                 x="25"
                 y={20 + index * 15}
-                fontSize="12px"
+                fontSize="11px"
+                style={{ fontWeight: 300 }}
               >
-                {key}: {value}
+                {key}: {String(value)}
               </text>
             ))}
           </g>
@@ -89,7 +99,7 @@ function CaseVisualization({ case: caseData }: CaseVisualizationProps) {
         <Tree
           data={treeData}
           orientation="vertical"
-          pathFunc="step"
+          pathFunc="diagonal"
           translate={{ x: 400, y: 50 }}
           separation={{ siblings: 1.0, nonSiblings: 1.3 }}
           nodeSize={{ x: 300, y: 150 }}
