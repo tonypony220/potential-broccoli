@@ -73,8 +73,18 @@ cd backend && npm run prisma:generate
 
 **Problem**: Want to start fresh
 ```bash
-make clean
+make clean      # Full cleanup (removes images & dependencies)
 make setup
+```
+
+**Problem**: Just reset database data
+```bash
+make db-reset   # Keeps everything else intact
+```
+
+**Problem**: Light cleanup (keep images & node_modules)
+```bash
+make clean-lite
 ```
 
 ## 📦 Project Structure

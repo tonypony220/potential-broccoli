@@ -1,4 +1,4 @@
-.PHONY: help install setup start stop restart clean logs db-studio db-reset backend frontend dev build
+.PHONY: help install setup start stop restart clean clean-lite logs db-studio db-reset backend frontend dev build
 
 # Default target
 help:
@@ -30,7 +30,8 @@ help:
 	@echo "  make logs             - Show logs from all services"
 	@echo "  make logs-db          - Show PostgreSQL logs"
 	@echo "  make logs-backend     - Show backend logs"
-	@echo "  make clean            - Stop all services and clean up"
+	@echo "  make clean-lite       - Remove containers and volumes only (keeps images & dependencies)"
+	@echo "  make clean            - Full cleanup: remove containers, volumes, images, and dependencies"
 	@echo "  make build            - Build frontend and backend for production"
 	@echo ""
 
@@ -147,13 +148,22 @@ logs-backend:
 	@echo "To view backend logs, check the terminal where 'make start' is running"
 	@echo "Or run 'make backend' in a separate terminal"
 
-# Clean up
+# Clean up (lite - keeps images and dependencies)
+clean-lite: stop
+	@echo "🧹 Light cleanup..."
+	@echo "🐳 Removing Docker containers and volumes..."
+	@docker compose down -v --remove-orphans
+	@echo "✅ Cleanup complete! Docker images and node_modules preserved."
+
+# Clean up (full - removes everything)
 clean: stop
-	@echo "🧹 Cleaning up..."
-	@docker compose down -v
+	@echo "🧹 Full cleanup..."
+	@echo "🐳 Removing Docker containers, volumes, and images..."
+	@docker compose down -v --rmi local --remove-orphans
+	@echo "🗑️  Removing node_modules and build artifacts..."
 	@rm -rf backend/node_modules frontend/node_modules
 	@rm -rf backend/dist frontend/dist
-	@echo "✅ Cleanup complete"
+	@echo "✅ Cleanup complete! All Docker resources and dependencies removed."
 
 # Build for production
 build:
