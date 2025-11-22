@@ -2,6 +2,22 @@
 
 NestJS backend for managing medical cases with specimens, blocks, and slides hierarchy.
 
+## Quick Start
+
+### Installation
+```bash
+npm install
+```
+
+### Run
+```bash
+npm run start:dev
+```
+
+The server will start on `http://localhost:3000`
+
+---
+
 ## Features
 
 - **No Authentication**: Simplified API for demo purposes
