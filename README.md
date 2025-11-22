@@ -1,23 +1,35 @@
-# Medical Cases Management System
+# test app 
 
-Full-stack application for managing medical cases with specimens, blocks, and slides hierarchy.
+**First time setup:**
+```bash
+make setup
+```
 
-## Tech Stack
+**Start the application:**
+```bash
+make start
+```
 
-- **Frontend**: React + TypeScript + Vite
-- **Backend**: NestJS + TypeScript
-- **Database**: PostgreSQL (Docker)
-- **ORM**: Prisma
+That's it! The application will start:
+- Database: `http://localhost:5432`
+- Backend API: `http://localhost:3000`
+- Frontend: `http://localhost:5173`
 
-## Quick Start
+**Stop everything:**
+```bash
+# Press Ctrl+C in the terminal where 'make start' is running
+# Or in a new terminal:
+make stop
+```
 
-### Prerequisites
+**See all available commands:**
+```bash
+make help
+```
 
-- Node.js >= 18
-- Docker and Docker Compose
-- npm or yarn
+### Option 2: Manual Setup
 
-### 1. Start PostgreSQL Database
+**1. Start PostgreSQL Database**
 
 From the project root:
 
@@ -27,7 +39,7 @@ docker compose up -d
 
 This will start PostgreSQL on `localhost:5432`.
 
-### 2. Setup Backend
+**2. Setup Backend**
 
 ```bash
 cd backend
@@ -40,7 +52,7 @@ npm run start:dev
 
 Backend will run on `http://localhost:3000`
 
-### 3. Setup Frontend
+**3. Setup Frontend**
 
 In a new terminal:
 
@@ -86,6 +98,8 @@ rainpathtest/
 ### View Database with Prisma Studio
 
 ```bash
+make db-studio
+# Or manually:
 cd backend
 npm run prisma:studio
 ```
@@ -95,15 +109,52 @@ Opens at `http://localhost:5555`
 ### Stop Database
 
 ```bash
+make db-down
+# Or manually:
 docker compose down
 ```
 
 ### Reset Database
 
 ```bash
+make db-reset
+# Or manually:
 cd backend
 npm run db:push
 ```
+
+## Makefile Commands
+
+The project includes a comprehensive Makefile for easy management:
+
+### Setup Commands
+- `make install` - Install all dependencies
+- `make setup` - Complete first-time setup (recommended for new installations)
+
+### Running Commands
+- `make start` - Start everything (database + backend + frontend)
+- `make dev` - Alias for `make start`
+- `make stop` - Stop all services
+- `make restart` - Restart all services
+
+### Individual Services
+- `make db-up` - Start PostgreSQL only
+- `make db-down` - Stop PostgreSQL
+- `make backend` - Run backend server only
+- `make frontend` - Run frontend dev server only
+
+### Database Commands
+- `make db-studio` - Open Prisma Studio
+- `make db-push` - Push schema changes
+- `make db-reset` - Reset database (deletes all data)
+- `make db-migrate` - Generate and apply migrations
+
+### Utility Commands
+- `make logs` - Show all logs
+- `make logs-db` - Show database logs
+- `make build` - Build for production
+- `make clean` - Stop and clean up everything
+- `make help` - Show all available commands
 
 ## Environment Variables
 
