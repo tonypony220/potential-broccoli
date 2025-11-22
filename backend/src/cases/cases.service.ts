@@ -1,7 +1,7 @@
 import { Injectable } from '@nestjs/common';
 import { promises as fs } from 'fs';
 import { join } from 'path';
-import { v4 as uuidv4 } from 'uuid';
+import { randomUUID } from 'crypto';
 import { 
   Case, 
   CreateCaseDto, 
@@ -45,16 +45,16 @@ export class CasesService {
 
     // Build the case with generated IDs
     const newCase: Case = {
-      id: uuidv4(),
+      id: randomUUID(),
       specimens: createCaseDto.specimens.map((specimenDto) => {
         const specimen: Specimen = {
-          id: uuidv4(),
+          id: randomUUID(),
           blocks: specimenDto.blocks.map((blockDto) => {
             const block: Block = {
-              id: uuidv4(),
+              id: randomUUID(),
               slides: blockDto.slides.map((slideDto) => {
                 const slide: Slide = {
-                  id: uuidv4(),
+                  id: randomUUID(),
                   staining: slideDto.staining,
                 };
                 return slide;

@@ -1,0 +1,57 @@
+[
+  {
+    "id": "04a807a3-9664-44f5-bfe3-ca169bfed721",
+    "specimens": [
+      {
+        "id": "ba5e710a-6f71-49c6-9d6b-806303422a84",
+        "blocks": [
+          {
+            "id": "4be30751-325d-45a7-a5cb-d3081e103595",
+            "slides": [
+              {
+                "id": "33a449a4-164a-43bd-8512-39e75ade1bc8",
+                "staining": "asdf"
+              },
+              {
+                "id": "9a3d6e3c-868f-41ea-b6a9-cba45d8fa56d",
+                "staining": "asdf"
+              }
+            ]
+          },
+          {
+            "id": "7d4f15f9-ed7d-4f83-9011-dce0a2a1cee5",
+            "slides": [
+              {
+                "id": "a83b0f1b-a062-488d-a726-18bf3f0b8326",
+                "staining": "dsf"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "401f9ddb-b127-4ae2-89fc-6d7149ce14a9",
+    "specimens": [
+      {
+        "id": "38df896b-bf3b-47d4-9e17-024dffebec86",
+        "blocks": [
+          {
+            "id": "927b1e3b-6b55-420d-a998-2acbdc8800dc",
+            "slides": [
+              {
+                "id": "60461645-0b8d-4446-a6f9-2eaafac9e6d9",
+                "staining": "asdf"
+              },
+              {
+                "id": "562cee08-a819-4b72-b245-73c07bb245bb",
+                "staining": "asdfdddddd"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+]
