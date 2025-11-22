@@ -12,6 +12,7 @@ function App() {
   const [selectedCase, setSelectedCase] = useState<Case | null>(null);
   const [message, setMessage] = useState<{ type: 'success' | 'error'; text: string } | null>(null);
   const [loading, setLoading] = useState(false);
+  const [showForm, setShowForm] = useState(false);
 
   // Fetch all cases on mount
   useEffect(() => {
@@ -45,6 +46,7 @@ function App() {
       setCases([...cases, newCase]);
       setSelectedCase(newCase);
       showMessage('success', `Case created successfully! ID: ${newCase.id}`);
+      setShowForm(false); // Close form after successful creation
     } catch (error) {
       showMessage('error', 'Failed to create case');
       console.error(error);
@@ -60,10 +62,10 @@ function App() {
 
   return (
     <div className="app">
-      <header className="app-header">
+      {/* <header className="app-header">
         <h1>🏥 Medical Cases Manager</h1>
         <p>Manage and visualize medical case hierarchies</p>
-      </header>
+      </header> */}
 
       {message && (
         <div className={`message message-${message.type}`}>
@@ -75,7 +77,25 @@ function App() {
         <div className="left-panel">
           <section className="form-section">
             <h2>Create New Case</h2>
-            <CaseForm onSubmit={handleCreateCase} loading={loading} />
+            {!showForm ? (
+              <button 
+                className="create-case-btn" 
+                onClick={() => setShowForm(true)}
+              >
+                + Create New Case
+              </button>
+            ) : (
+              <>
+                <CaseForm onSubmit={handleCreateCase} loading={loading} />
+                <button 
+                  className="cancel-btn" 
+                  onClick={() => setShowForm(false)}
+                  disabled={loading}
+                >
+                  Cancel
+                </button>
+              </>
+            )}
           </section>
 
           <section className="list-section">
