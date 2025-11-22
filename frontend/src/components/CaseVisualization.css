@@ -1,0 +1,67 @@
+.visualization-container {
+  position: relative;
+  background: #f9fafb;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.tree-wrapper {
+  width: 100%;
+  height: 600px;
+  background: white;
+  border: 2px solid #e5e7eb;
+  border-radius: 8px;
+}
+
+.tree-wrapper svg {
+  width: 100%;
+  height: 100%;
+}
+
+.legend {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  background: white;
+  padding: 1rem;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  border: 1px solid #e5e7eb;
+}
+
+.legend h3 {
+  font-size: 0.9rem;
+  color: #1f2937;
+  margin-bottom: 0.75rem;
+  font-weight: 600;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+  font-size: 0.85rem;
+  color: #374151;
+}
+
+.legend-icon {
+  font-size: 1.2rem;
+}
+
+/* D3 Tree custom styling */
+.tree-wrapper .rd3t-link {
+  stroke: #93c5fd;
+  stroke-width: 2;
+}
+
+.tree-wrapper .rd3t-node circle {
+  fill: #3b82f6;
+  stroke: #1e40af;
+}
+
+.tree-wrapper .rd3t-label {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+}
